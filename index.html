@@ -363,7 +363,7 @@ function setMood(name){
   stars.visible=name==='night'; renderer.shadowMap.needsUpdate=true;
   document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===name));
 }
-setMood('day');
+setMood(new URLSearchParams(location.search).get('mood')||'day');
 document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>setMood(b.dataset.m));
 
 // ---------- walk around ----------
